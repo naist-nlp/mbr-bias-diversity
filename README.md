@@ -1,0 +1,61 @@
+# Comprehensive Analysis of Minimum Bayes Decoding through Bias and Diversity Decomposition
+
+## Evaluation Results
+
+The results for each setting are located in `./output/(full|1000)/results`.
+
+## Generated Samples
+
+The generated samples are located in `./output/(full|1000)/samples`.
+
+## Generated Texts by MBR Decoding
+
+The generated texts by MBR decoding are located in `./output/(full|1000)/decoded`.
+
+## Sample Generation
+
+First, you need to prepare datasets for each task in `model-based-mbr/dataset`
+
+Example: WMT'19 En-De
+Use [sacrebleu](https://github.com/mjpost/sacrebleu) to prepare the benchmark dataset.
+```
+cd ./model-based-mbr
+mkdir -p ./dataset/wmt19-text
+sacrebleu -t wmt19 -l en-de --echo src > ./dataset/wmt19-text/wmt19.en-de.en
+sacrebleu -t wmt19 -l en-de --echo ref > ./dataset/wmt19-text/wmt19.en-de.de
+```
+
+Note that about the case of CNN/DailyMail and XSum datasets, you can refer to the explanations in (https://github.com/huggingface/transformers/blob/main/examples/legacy/seq2seq/README.md).
+
+After that, you can generate samples for each setting by the following commands:
+```
+cd ./model-based-mbr
+# Full samples
+bash ./jobs/all/(ancestral|beam|epsilon|nuclues|topk).sh (mscoco-ft|nocaps|samsum|wmt19.en-de|wmt19.en-ru|xsum)
+# 1000 samples
+bash ./jobs/1000/(ancestral|beam|epsilon|nuclues|topk).sh (mscoco-ft|nocaps|samsum|wmt19.en-de|wmt19.en-ru|xsum)
+```
+The generated results will be stored in `model-based-mbr/samples/`.
+
+## MBR decoding
+
+You can run MBR decoding by the following commands:
+```
+cd mbrs
+bash ./jobs/(1000|full)/(mscoco-ft|nocaps|samsum|wmt19.en-de|wmt19.en-ru|xsum)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064).sh
+```
+
+## MAMBR decoding
+
+You can run MAMBR decoding by the following commands:
+```
+cd mbrs
+bash ./jobs/(1000|full)/(mscoco-ft|nocaps|samsum|wmt19.en-de|wmt19.en-ru|xsum)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064)_(001|002|004|008).sh
+```
+
+## Note: versions of each module
+
+- mbrs `bdadd3a37ea8d97cb802c80daa57c8bba0f95a7b`
+- model-based-mbr `445c6123c1afe8ba10a91c3d91e104f2b0ceb8ea`
+- bert_score `19e7f551fe4fa43fdd07b8129ae947015b902b2d`
+- transformers `c409cd81777fb27aadc043ed3d8339dbc020fb3b`

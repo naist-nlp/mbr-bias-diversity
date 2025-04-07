@@ -1,0 +1,5 @@
+#!/bin/bash
+
+mkdir -p ../output/full/decoded/mscoco-ft
+../venv/bin/python3.11 decode.py --hypotheses ../output/full/samples/mscoco-ft/epsilon_064.jsonl.gz --pseudo_references ../output/full/samples/mscoco-ft/epsilon_008.jsonl.gz --metric bertscore --model_names ../models/mnli/4/microsoft/deberta-large-mnli --output ../output/full/decoded/mscoco-ft/epsilon_008_001.jsonl
+gzip --force ../output/full/decoded/mscoco-ft/epsilon_008_001.jsonl

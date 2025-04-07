@@ -1,0 +1,5 @@
+#!/bin/bash
+
+mkdir -p ../output/1000/decoded/samsum
+../venv/bin/python3.11 decode.py --hypotheses ../output/1000/samples/samsum/beam_064.jsonl.gz --pseudo_references ../output/1000/samples/samsum/topk_008.jsonl.gz --metric bertscore --model_names microsoft/deberta-large-mnli --output ../output/1000/decoded/samsum/beam_topk_008.jsonl
+gzip --force ../output/1000/decoded/samsum/beam_topk_008.jsonl

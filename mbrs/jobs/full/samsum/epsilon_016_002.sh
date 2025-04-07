@@ -1,0 +1,5 @@
+#!/bin/bash
+
+mkdir -p ../output/full/decoded/samsum
+../venv/bin/python3.11 decode.py --hypotheses ../output/full/samples/samsum/epsilon_064.jsonl.gz --pseudo_references ../output/full/samples/samsum/epsilon_016.jsonl.gz --metric bertscore --model_names ../models/mnli/4/microsoft/deberta-large-mnli,../models/mnli/3/microsoft/deberta-large-mnli --output ../output/full/decoded/samsum/epsilon_016_002.jsonl
+gzip --force ../output/full/decoded/samsum/epsilon_016_002.jsonl

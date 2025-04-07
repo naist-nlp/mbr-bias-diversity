@@ -1,0 +1,5 @@
+#!/bin/bash
+
+mkdir -p ../output/1000/decoded/mscoco-ft
+../venv/bin/python3.11 decode.py --hypotheses ../output/1000/samples/mscoco-ft/ancestral_064.jsonl.gz --pseudo_references ../output/1000/samples/mscoco-ft/topk_064.jsonl.gz --metric bertscore --model_names microsoft/deberta-large-mnli --output ../output/1000/decoded/mscoco-ft/ancestral_topk_064.jsonl
+gzip --force ../output/1000/decoded/mscoco-ft/ancestral_topk_064.jsonl

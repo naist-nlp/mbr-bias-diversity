@@ -1,0 +1,5 @@
+#!/bin/bash
+
+mkdir -p ../output/1000/decoded/wmt19.en-de
+../venv/bin/python3.11 decode.py --hypotheses ../output/1000/samples/wmt19.en-de/topk_064.jsonl.gz --pseudo_references ../output/1000/samples/wmt19.en-de/nucleus_016.jsonl.gz --metric comet --model_names Unbabel/wmt22-comet-da --output ../output/1000/decoded/wmt19.en-de/topk_nucleus_016.jsonl
+gzip --force ../output/1000/decoded/wmt19.en-de/topk_nucleus_016.jsonl

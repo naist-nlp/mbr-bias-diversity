@@ -1,0 +1,5 @@
+#!/bin/bash
+
+mkdir -p ../output/1000/decoded/wmt19.en-ru
+../venv/bin/python3.11 decode.py --hypotheses ../output/1000/samples/wmt19.en-ru/epsilon_064.jsonl.gz --pseudo_references ../output/1000/samples/wmt19.en-ru/ancestral_064.jsonl.gz --metric comet --model_names ../models/comet/5/epoch=3-step=14660-val_kendall=0.157.ckpt --output ../output/1000/decoded/wmt19.en-ru/ancestral_064_001.jsonl
+gzip --force ../output/1000/decoded/wmt19.en-ru/ancestral_064_001.jsonl

@@ -1,0 +1,5 @@
+#!/bin/bash
+
+mkdir -p ../output/full/decoded/nocaps
+../venv/bin/python3.11 decode.py --hypotheses ../output/full/samples/nocaps/epsilon_064.jsonl.gz --pseudo_references ../output/full/samples/nocaps/beam_004.jsonl.gz --metric bertscore --model_names ../models/mnli/4/microsoft/deberta-large-mnli,../models/mnli/3/microsoft/deberta-large-mnli --output ../output/full/decoded/nocaps/beam_004_002.jsonl
+gzip --force ../output/full/decoded/nocaps/beam_004_002.jsonl

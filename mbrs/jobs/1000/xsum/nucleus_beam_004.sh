@@ -1,0 +1,5 @@
+#!/bin/bash
+
+mkdir -p ../output/1000/decoded/xsum
+../venv/bin/python3.11 decode.py --hypotheses ../output/1000/samples/xsum/nucleus_064.jsonl.gz --pseudo_references ../output/1000/samples/xsum/beam_004.jsonl.gz --metric bertscore --model_names microsoft/deberta-large-mnli --output ../output/1000/decoded/xsum/nucleus_beam_004.jsonl
+gzip --force ../output/1000/decoded/xsum/nucleus_beam_004.jsonl

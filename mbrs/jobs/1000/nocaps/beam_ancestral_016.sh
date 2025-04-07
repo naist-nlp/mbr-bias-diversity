@@ -1,0 +1,5 @@
+#!/bin/bash
+
+mkdir -p ../output/1000/decoded/nocaps
+../venv/bin/python3.11 decode.py --hypotheses ../output/1000/samples/nocaps/beam_064.jsonl.gz --pseudo_references ../output/1000/samples/nocaps/ancestral_016.jsonl.gz --metric bertscore --model_names microsoft/deberta-large-mnli --output ../output/1000/decoded/nocaps/beam_ancestral_016.jsonl
+gzip --force ../output/1000/decoded/nocaps/beam_ancestral_016.jsonl
