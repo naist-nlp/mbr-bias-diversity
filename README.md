@@ -1,18 +1,28 @@
 # Comprehensive Analysis of Minimum Bayes Decoding through Bias and Diversity Decomposition
 
-## Evaluation Results
+## Reported Results
+
+### Evaluation Results
 
 The results for each setting are located in `./output/(full|1000)/results`.
 
-## Generated Samples
+### Generated Samples
 
 The generated samples are located in `./output/(full|1000)/samples`.
 
-## Generated Texts by MBR Decoding
+### Generated Texts by MBR Decoding
 
 The generated texts by MBR decoding are located in `./output/(full|1000)/decoded`.
 
-## Sample Generation
+## Reproducing Results
+
+### Setup
+
+```
+python3.11 -m venv venv
+```
+
+### Sample Generation
 
 First, you need to prepare datasets for each task in `model-based-mbr/dataset`
 
@@ -27,6 +37,12 @@ sacrebleu -t wmt19 -l en-de --echo ref > ./dataset/wmt19-text/wmt19.en-de.de
 
 Note that about the case of CNN/DailyMail and XSum datasets, you can refer to the explanations in (https://github.com/huggingface/transformers/blob/main/examples/legacy/seq2seq/README.md).
 
+Then, setup required modules:
+```
+cd ./model-based-mbr
+../venv/bin/pip3.11 install -r requirements.txt
+```
+
 After that, you can generate samples for each setting by the following commands:
 ```
 cd ./model-based-mbr
@@ -37,15 +53,37 @@ bash ./jobs/1000/(ancestral|beam|epsilon|nuclues|topk).sh (mscoco-ft|nocaps|sams
 ```
 The generated results will be stored in `model-based-mbr/samples/`.
 
-## MBR decoding
+### MBR decoding
 
-You can run MBR decoding by the following commands:
+First, you need to setup following modules
+```
+cd ./mbrs
+../venv/bin/pip3.11 install -e .
+cd ./transformers
+../venv/bin/pip3.11 install -e .
+cd ./bert_score
+../venv/bin/pip3.11 install -e .
+```
+
+Then, you can run MBR decoding by the following commands:
 ```
 cd mbrs
 bash ./jobs/(1000|full)/(mscoco-ft|nocaps|samsum|wmt19.en-de|wmt19.en-ru|xsum)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064).sh
 ```
 
-## MAMBR decoding
+### MAMBR decoding
+
+First, you need to finetune models:
+**BERTScore**
+```
+./scripts/finetune.sh [0-7]
+```
+**COMET**
+```
+cd models/comet
+./scripts/download.sh
+./scripts/finetune.sh [0-7]
+```
 
 You can run MAMBR decoding by the following commands:
 ```
@@ -55,34 +93,45 @@ bash ./jobs/(1000|full)/(mscoco-ft|nocaps|samsum|wmt19.en-de|wmt19.en-ru|xsum)/(
 
 ## Evaluation
 
-### Translation
+You can reproduce our results by running the following scripts:
+```
+# Bias and diversity results in main part 
+./scripts/evaluate_bias_diversity.sh
+# MAMBE results
+./scripts/evaluate_mambr.sh
+# Bias and diversity results in appendices 
+./scripts/evaluate_bias_diversity_sup.sh
+```
+When you need to obtain the results on spot, you should see the following subsections. 
+
+### Translation ###
 
 ```
 # MBR decoding
-python3 ./scripts/evaluate/mt.py --input=./output/(1000|full)/decoded/(wmt19.en-de|wmt19.en-ru)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064).jsonl.gz --output=./output/(1000|full)/results/(wmt19.en-de|wmt19.en-ru)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064).jsonl
+./venv/bin/python3.11 ./scripts/evaluate/mt.py --input=./output/(1000|full)/decoded/(wmt19.en-de|wmt19.en-ru)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064).jsonl.gz --output=./output/(1000|full)/results/(wmt19.en-de|wmt19.en-ru)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064).jsonl
 
 # MAMBR decoding
-python3 ./scripts/evaluate/mt.py --input=./output/(1000|full)/decoded/(wmt19.en-de|wmt19.en-ru)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064)_(001|002|004|008).jsonl.gz --output=./output/(1000|full)/results/(wmt19.en-de|wmt19.en-ru)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064)_(001|002|004|008).jsonl
+./venv/bin/python3.11 ./scripts/evaluate/mt.py --input=./output/(1000|full)/decoded/(wmt19.en-de|wmt19.en-ru)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064)_(001|002|004|008).jsonl.gz --output=./output/(1000|full)/results/(wmt19.en-de|wmt19.en-ru)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064)_(001|002|004|008).jsonl
 ```
 
 ### Caption Generation (MSCOCO and NoCaps)
 
 ```
 # MBR decoding
-python3 ./scripts/evaluate/captioning.py --input=./output/(1000|full)/decoded/(mscoco-ft|nocaps)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064).jsonl.gz --output=./output/(1000|full)/results/(mscoco-ft|nocaps)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064).jsonl
+./venv/bin/python3.11 ./scripts/evaluate/captioning.py --input=./output/(1000|full)/decoded/(mscoco-ft|nocaps)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064).jsonl.gz --output=./output/(1000|full)/results/(mscoco-ft|nocaps)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064).jsonl
 
 # MAMBR decoding
-python3 ./scripts/evaluate/captioning.py --input=./output/(1000|full)/decoded/(mscoco-ft|nocaps)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064)_(001|002|004|008).jsonl.gz --output=./output/(1000|full)/results/(mscoco-ft|nocaps)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064)_(001|002|004|008).jsonl
+./venv/bin/python3.11 ./scripts/evaluate/captioning.py --input=./output/(1000|full)/decoded/(mscoco-ft|nocaps)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064)_(001|002|004|008).jsonl.gz --output=./output/(1000|full)/results/(mscoco-ft|nocaps)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064)_(001|002|004|008).jsonl
 ```
 
 ### Summarization (Samsum and XSum) 
 
 ```
 # MBR decoding
-python3 ./scripts/evaluate/summarization.py --input=./output/(1000|full)/decoded/(samsum|xsum)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064).jsonl.gz --output=./output/(1000|full)/results/(samsum|xsum)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064).jsonl
+./venv/bin/python3.11 ./scripts/evaluate/summarization.py --input=./output/(1000|full)/decoded/(samsum|xsum)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064).jsonl.gz --output=./output/(1000|full)/results/(samsum|xsum)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064).jsonl
 
 # MAMBR decoding
-python3 ./scripts/evaluate/summarization.py --input=./output/(1000|full)/decoded/(samsum|xsum)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064)_(001|002|004|008).jsonl.gz --output=./output/(1000|full)/results/(samsum|xsum)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064)_(001|002|004|008).jsonl
+./venv/bin/python3.11 ./scripts/evaluate/summarization.py --input=./output/(1000|full)/decoded/(samsum|xsum)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064)_(001|002|004|008).jsonl.gz --output=./output/(1000|full)/results/(samsum|xsum)/(ancestral|beam|epsilon|nuclues|topk)_(004|008|016|032|064)_(001|002|004|008).jsonl
 ```
 
 ## Note: versions of each module
