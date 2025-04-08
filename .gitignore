@@ -187,4 +187,6 @@ model-based-mbr/dataset
 models/comet/data
 models/comet/lightning_logs
 output/1000/decoded
+!output/1000/decoded/.gitkeep
 output/full/decoded
+!output/full/decoded/.gitkeep
