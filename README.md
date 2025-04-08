@@ -14,7 +14,7 @@ The generated samples are located in `./output/(full|1000)/samples`.
 
 The generated texts by MBR decoding are located in `./output/(full|1000)/decoded`.
 
-## Reproducing Results
+## Reproduce Results
 
 ### Setup
 
@@ -74,6 +74,7 @@ bash ./jobs/(1000|full)/(mscoco-ft|nocaps|samsum|wmt19.en-de|wmt19.en-ru|xsum)/(
 ### MAMBR decoding
 
 First, you need to finetune models:
+
 **BERTScore**
 ```
 ./scripts/finetune.sh [0-7]
