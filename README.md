@@ -138,6 +138,7 @@ When you need to obtain the results on spot, you should see the following subsec
 
 ## Note: versions of each module
 
+We modified the following versions of modules:
 - mbrs: [bdadd3a37ea8d97cb802c80daa57c8bba0f95a7b](https://github.com/naist-nlp/mbrs/tree/bdadd3a37ea8d97cb802c80daa57c8bba0f95a7b)
 - model-based-mbr: [445c6123c1afe8ba10a91c3d91e104f2b0ceb8ea](https://github.com/CyberAgentAILab/model-based-mbr/tree/445c6123c1afe8ba10a91c3d91e104f2b0ceb8ea)
 - bert_score: [19e7f551fe4fa43fdd07b8129ae947015b902b2d](https://github.com/Tiiiger/bert_score/tree/19e7f551fe4fa43fdd07b8129ae947015b902b2d)
