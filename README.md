@@ -1,4 +1,16 @@
-# Comprehensive Analysis of Minimum Bayes Decoding through Bias and Diversity Decomposition
+# Diversity Explains Inference Scaling Laws: Through a Case Study of Minimum Bayes Risk Decoding
+
+’’’
+@misc{kamigaito2025diversityexplainsinferencescaling,
+      title={Diversity Explains Inference Scaling Laws: Through a Case Study of Minimum Bayes Risk Decoding}, 
+      author={Hidetaka Kamigaito and Hiroyuki Deguchi and Yusuke Sakai and Katsuhiko Hayashi and Taro Watanabe},
+      year={2025},
+      eprint={2410.15021},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2410.15021}, 
+}
+‘’’
 
 ## Reported Results
 
